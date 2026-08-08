@@ -1,0 +1,22 @@
+---
+import site from '../data/site.json';
+
+const { launch } = site;
+if (!launch?.showBanner) return null;
+---
+
+<div
+  class="border-b border-karpanai-accent/30 bg-karpanai-cosmic-mid/95 text-center backdrop-blur-sm"
+  role="status"
+>
+  <div class="page-container py-2.5 text-sm text-karpanai-parchment sm:text-base">
+    <span class="font-semibold text-karpanai-accent">Coming soon</span>
+    <span class="mx-2 hidden sm:inline" aria-hidden="true">·</span>
+    <span class="block sm:inline">{launch.message}</span>
+    {launch.detail && (
+      <span class="mt-1 block text-xs text-[var(--text-muted)] sm:mt-0 sm:inline sm:text-sm">
+        {launch.detail}
+      </span>
+    )}
+  </div>
+</div>

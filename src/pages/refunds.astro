@@ -1,0 +1,54 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import site from '../data/site.json';
+---
+
+<LegalLayout title="Refund & Cancellation Policy" updated="August 8, 2026">
+  <p>
+    This Refund & Cancellation Policy applies to digital purchases made through the Karpanai mobile application. It supplements our <a href="/terms">Terms of Service</a>.
+  </p>
+
+  <h2>How purchases work</h2>
+  <p>
+    All in-app purchases (individual kandams or the full Kamba Ramayanam) are processed by the <strong>Apple App Store</strong> (iOS) or <strong>Google Play</strong> (Android). Karpanai does not collect payment card details or process payments directly on this website.
+  </p>
+
+  <h2>Refunds</h2>
+  <p>
+    Because payments are handled by Apple and Google, <strong>refund requests must be submitted through the store where you made the purchase</strong>:
+  </p>
+  <ul>
+    <li><strong>iOS:</strong> Report a problem at <a href="https://reportaproblem.apple.com" rel="noopener noreferrer">reportaproblem.apple.com</a> or via your Apple ID purchase history.</li>
+    <li><strong>Android:</strong> Request a refund through Google Play — <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener noreferrer">Google Play refund help</a>.</li>
+  </ul>
+  <p>
+    Refund eligibility and timing are determined by Apple or Google under their respective policies. Karpanai cannot override store refund decisions.
+  </p>
+
+  <h2>Digital content — no physical shipment</h2>
+  <p>
+    Karpanai sells digital audiobook access only. There is no physical product to return. Once a purchase is confirmed by the store, your entitlement is unlocked in the app when you are signed in with the same account used for the purchase.
+  </p>
+
+  <h2>Cancellations</h2>
+  <p>
+    In-app purchases are <strong>one-time, non-subscription</strong> unlocks. There is no recurring billing to cancel. If you do not wish to keep access, you may uninstall the app; purchased entitlements remain tied to your store account per Apple/Google rules.
+  </p>
+
+  <h2>Restore purchases</h2>
+  <p>
+    If you reinstall the app or switch devices, use <strong>Settings → Restore purchases</strong> in the Karpanai app while signed in with the same Google or Apple account used for the original purchase.
+  </p>
+
+  <h2>Support</h2>
+  <p>
+    For entitlement issues (purchase not unlocking after a successful charge), email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> with your store receipt or order ID. We cannot issue refunds directly but can help verify entitlements on our side.
+  </p>
+
+  <h2>Related policies</h2>
+  <ul>
+    <li><a href="/terms">Terms of Service</a></li>
+    <li><a href="/privacy">Privacy Policy</a></li>
+    <li><a href="/support">Support & contact</a></li>
+  </ul>
+</LegalLayout>

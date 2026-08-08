@@ -1,0 +1,11 @@
+---
+interface Props {
+  children?: string;
+}
+
+const { children } = Astro.props;
+---
+
+<p class="section-label mb-3">
+  <slot>{children}</slot>
+</p>

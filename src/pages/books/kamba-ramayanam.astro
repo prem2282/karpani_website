@@ -1,0 +1,91 @@
+---
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import StoreBadges from '../../components/StoreBadges.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import site from '../../data/site.json';
+---
+
+<MarketingLayout
+  title="Kamba Ramayanam"
+  description="Kamba Ramayanam audiobook in the Karpanai app — eight kandams, rich narration, and chapter art."
+  ogImage="/brand/book-kamba.png"
+>
+  <section class="hero-gradient section-y">
+    <div class="page-container grid gap-10 lg:grid-cols-[minmax(0,20rem)_1fr] lg:items-center">
+      <div class="mx-auto w-full max-w-xs lg:mx-0">
+        <img
+          src="/brand/book-kamba.png"
+          alt="Kamba Ramayanam cover"
+          width={512}
+          height={512}
+          class="w-full rounded-xl shadow-elevation-3 ring-1 ring-karpanai-accent/25"
+        />
+      </div>
+      <div>
+        <SectionLabel>Audiobook</SectionLabel>
+        <h1 class="display-xl mt-3 text-[var(--text-primary)]">Kamba Ramayanam</h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+          One of the greatest works of Tamil literature — the story of Rama, told by the poet Kambar. Experience the full epic as an immersive audiobook with expressive narration and artwork that accompanies each chapter.
+        </p>
+        <div class="mt-8">
+          <StoreBadges />
+        </div>
+        <p class="mt-4 text-sm text-[var(--text-muted)]">
+          Purchases are made in the app. Prices vary by region and are shown at checkout.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y bg-[var(--bg-muted)]">
+    <div class="page-container">
+      <SectionLabel>Structure</SectionLabel>
+      <h2 class="display-lg mt-3 mb-6 text-[var(--text-primary)]">Eight kandams</h2>
+      <div class="flex flex-wrap gap-2">
+        {site.kandams.map((kandam) => (
+          <span class="rounded-full border border-karpanai-accent/40 bg-karpanai-primary/15 px-4 py-2 text-sm font-medium text-karpanai-parchment">
+            {kandam}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y">
+    <div class="page-container grid gap-10 lg:grid-cols-2">
+      <div>
+        <SectionLabel>Pricing</SectionLabel>
+        <h2 class="display-lg mt-3 text-[var(--text-primary)]">Available in the app</h2>
+        <p class="mt-4 text-[var(--text-secondary)]">
+          Launch pricing (USD, informational):
+        </p>
+        <ul class="mt-4 space-y-2 text-[var(--text-secondary)]">
+          <li>Each kandam — from <strong class="text-[var(--text-primary)]">$9.99</strong></li>
+          <li>Full book — <strong class="text-[var(--text-primary)]">$49.99</strong></li>
+        </ul>
+        <p class="mt-4 text-sm text-[var(--text-muted)]">
+          Actual price is determined by the App Store or Google Play in your local currency. This website does not process payments.
+        </p>
+      </div>
+      <div>
+        <SectionLabel>Highlights</SectionLabel>
+        <h2 class="display-lg mt-3 text-[var(--text-primary)]">What to expect</h2>
+        <ul class="mt-4 space-y-3 text-[var(--text-secondary)]">
+          <li>Careful Tamil narration across all kandams</li>
+          <li>Illustrated chapter art in portrait and landscape player modes</li>
+          <li>Resume playback and sync across devices when signed in</li>
+          <li>Free preview chapters — no account required</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y hero-gradient text-center">
+    <div class="page-container" data-reveal>
+      <h2 class="display-lg text-[var(--text-primary)]">Get Kamba Ramayanam in the app</h2>
+      <div class="mt-6 flex justify-center">
+        <StoreBadges />
+      </div>
+    </div>
+  </section>
+</MarketingLayout>

@@ -1,0 +1,36 @@
+---
+import site from '../data/site.json';
+
+const comingSoon = site.launch?.showBanner || site.urls.beta;
+---
+
+<div
+  id="sticky-mobile-cta"
+  class="fixed inset-x-0 bottom-0 z-[60] border-t border-[var(--border-subtle)] bg-[rgba(5,8,22,0.92)] p-3 backdrop-blur-md pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden"
+  data-sticky-cta
+>
+  <div class="page-container !px-0">
+    {comingSoon ? (
+      <p class="btn-primary w-full cursor-default text-center opacity-90" aria-live="polite">
+        Apps coming soon
+      </p>
+    ) : (
+      <a href="/apps" class="btn-primary w-full text-center">Get the app</a>
+    )}
+  </div>
+</div>
+
+<script>
+  const cta = document.getElementById('sticky-mobile-cta');
+  const footer = document.querySelector('footer');
+  if (cta && footer && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        cta.style.transform = entry.isIntersecting ? 'translateY(100%)' : 'translateY(0)';
+        cta.style.transition = 'transform 250ms ease';
+      },
+      { threshold: 0.05 },
+    );
+    observer.observe(footer);
+  }
+</script>

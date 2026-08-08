@@ -1,0 +1,59 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import site from '../data/site.json';
+---
+
+<LegalLayout title="Privacy Policy" updated="August 2, 2026">
+  <p>
+    This Privacy Policy describes how Karpanai ("we", "us") collects, uses, and shares information when you use the Karpanai mobile application and this website at <a href="https://karpanai.in">karpanai.in</a>.
+  </p>
+
+  <h2>Information we collect</h2>
+  <ul>
+    <li><strong>Account information:</strong> When you sign in with Google or Apple, we receive your email address and display name from the identity provider.</li>
+    <li><strong>Listening data:</strong> Playback progress, favorites, and library state to sync your experience across devices.</li>
+    <li><strong>Purchase entitlements:</strong> Records of in-app purchases processed by Apple or Google, verified through RevenueCat, to unlock content you have bought.</li>
+    <li><strong>Technical data:</strong> Basic device and app information needed to deliver content and maintain the service (e.g. API requests authenticated with your session).</li>
+  </ul>
+
+  <h2>How we use information</h2>
+  <ul>
+    <li>Authenticate you and maintain your account</li>
+    <li>Sync playback progress and favorites across devices</li>
+    <li>Verify and restore purchase entitlements</li>
+    <li>Deliver audiobook content via our content delivery network</li>
+    <li>Respond to support requests</li>
+  </ul>
+
+  <h2>Third-party services</h2>
+  <p>We use the following categories of third-party services:</p>
+  <ul>
+    <li><strong>Google Sign-In</strong> and <strong>Apple Sign-In</strong> — authentication</li>
+    <li><strong>Apple App Store</strong> and <strong>Google Play</strong> — in-app purchases</li>
+    <li><strong>RevenueCat</strong> — purchase verification and entitlement management</li>
+    <li><strong>Amazon Web Services (AWS)</strong> — API hosting, user data storage, and content delivery (CloudFront CDN)</li>
+  </ul>
+  <p>These providers process data according to their own privacy policies.</p>
+
+  <h2>Data retention</h2>
+  <p>We retain your account and listening data while your account is active. If you request deletion, we will remove your personal data within a reasonable period, except where retention is required by law.</p>
+
+  <h2>Account deletion</h2>
+  <p>
+    You may request deletion of your account and associated data by emailing <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>. Include the email address linked to your Karpanai account. We will confirm when deletion is complete.
+  </p>
+
+  <h2>Children</h2>
+  <p>Karpanai is not directed at children under 13. We do not knowingly collect personal information from children under 13.</p>
+
+  <h2>Website analytics</h2>
+  <p>This marketing website may use privacy-friendly analytics in the future. If enabled, we will update this policy to describe what is collected.</p>
+
+  <h2>Changes</h2>
+  <p>We may update this Privacy Policy from time to time. The "Last updated" date at the top of this page will reflect the latest version.</p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about this policy: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
+  </p>
+</LegalLayout>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  coverSrc?: string;
+  meta?: string;
+}
+
+const {
+  title,
+  description,
+  href,
+  coverSrc = '/brand/book-kamba.png',
+  meta = '8 kandams',
+} = Astro.props;
+---
+
+<a
+  href={href}
+  class="group block overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-elevated)] shadow-elevation-1 transition-[transform,box-shadow] duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)] hover:-translate-y-1 hover:shadow-elevation-2"
+>
+  <div class="aspect-square overflow-hidden">
+    <img
+      src={coverSrc}
+      alt=""
+      width={400}
+      height={400}
+      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+      loading="lazy"
+    />
+  </div>
+  <div class="p-5">
+    <p class="section-label mb-2 text-xs">{meta}</p>
+    <h3 class="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--text-primary)]">{title}</h3>
+    <p class="mt-2 line-clamp-3 text-sm text-[var(--text-secondary)]">{description}</p>
+    <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-karpanai-accent">
+      Explore
+      <span aria-hidden="true">→</span>
+    </span>
+  </div>
+</a>

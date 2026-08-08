@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  theme?: 'marketing' | 'legal';
+}
+
+const {
+  title,
+  description = site.description,
+  ogImage = '/brand/book-kamba.png',
+  theme = 'marketing',
+} = Astro.props;
+
+const fullTitle = title === site.name ? `${site.name} — Tamil Audiobooks` : `${title} · ${site.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? 'https://karpanai.in');
+---
+
+<!doctype html>
+<html lang="en" class={theme === 'legal' ? 'theme-legal' : 'theme-marketing'}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site ?? 'https://karpanai.in').href} />
+    <meta property="og:url" content={canonical.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{fullTitle}</title>
+    <slot name="head" />
+  </head>
+  <body class="min-h-dvh antialiased">
+    <slot />
+  </body>
+</html>

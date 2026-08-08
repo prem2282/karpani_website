@@ -1,0 +1,25 @@
+---
+import MarketingLayout from '../../layouts/MarketingLayout.astro';
+import SectionLabel from '../../components/SectionLabel.astro';
+import BookCard from '../../components/BookCard.astro';
+---
+
+<MarketingLayout title="Books" description="Tamil audiobooks available in the Karpanai app.">
+  <section class="section-y">
+    <div class="page-container">
+      <SectionLabel>Catalog</SectionLabel>
+      <h1 class="display-xl mt-3 text-[var(--text-primary)]">Books</h1>
+      <p class="mt-4 max-w-2xl text-[var(--text-secondary)]">
+        Tamil literary classics, available to purchase in the Karpanai mobile app. More titles coming soon.
+      </p>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:max-w-4xl">
+        <BookCard
+          title="Kamba Ramayanam"
+          description="The complete Tamil epic in eight kandams — narrated with illustrated chapter art."
+          href="/books/kamba-ramayanam"
+        />
+      </div>
+    </div>
+  </section>
+</MarketingLayout>

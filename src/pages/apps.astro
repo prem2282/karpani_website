@@ -1,0 +1,119 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import FAQAccordion from '../components/islands/FAQAccordion';
+import site from '../data/site.json';
+
+const faq = [
+  {
+    question: 'Do I need an account to listen?',
+    answer:
+      'No. You can browse the catalog and play free chapters as a guest. Sign in with Google or Apple to purchase content, sync progress, and access your library across devices.',
+  },
+  {
+    question: 'How do I restore purchases?',
+    answer:
+      'Open the app, go to Settings, and tap Restore purchases. Use the same Google or Apple account you used when buying.',
+  },
+  {
+    question: 'Is there a web player?',
+    answer:
+      'Not at this time. Karpanai is designed as a mobile listening experience on iOS and Android.',
+  },
+  {
+    question: 'How do I buy Kamba Ramayanam?',
+    answer:
+      'Purchases are made inside the app through the App Store (iOS) or Google Play (Android). You can buy individual kandams or the full book.',
+  },
+  {
+    question: 'How do I delete my account?',
+    answer: `Email ${site.supportEmail} with the address linked to your account. See our Privacy Policy for details on what data is removed.`,
+  },
+];
+---
+
+<MarketingLayout
+  title="Apps"
+  description="Download Karpanai for iOS and Android. Background playback, chapter art, sleep timer, and cross-device sync."
+>
+  <section id="coming-soon" class="hero-gradient starfield section-y">
+    <div class="page-container text-center">
+      <SectionLabel>Mobile apps</SectionLabel>
+      <h1 class="display-xl mt-3 text-[var(--text-primary)]">Listen on iPhone & Android</h1>
+      <p class="mx-auto mt-4 max-w-2xl text-base text-[var(--text-secondary)] sm:text-lg">
+        Full-featured audiobook player with background audio, lock screen controls, playback speed, sleep timer, and illustrated chapter art.
+      </p>
+      <p class="mx-auto mt-3 max-w-xl text-sm text-karpanai-accent sm:text-base">
+        Public release coming soon — apps are currently in closed beta testing.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <StoreBadges />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y">
+    <div class="page-container">
+      <div class="mb-10 text-center" data-reveal>
+        <SectionLabel>Features</SectionLabel>
+        <h2 class="display-lg mt-3 text-[var(--text-primary)]">Everything you need to listen</h2>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {site.features.map((feature) => (
+          <div data-reveal>
+            <FeatureCard {...feature} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y bg-[var(--bg-muted)]">
+    <div class="page-container grid gap-10 lg:grid-cols-2 lg:items-start">
+      <div data-reveal>
+        <SectionLabel>Platforms</SectionLabel>
+        <h2 class="display-lg mt-3 text-[var(--text-primary)]">System requirements</h2>
+        <ul class="mt-6 space-y-3 text-[var(--text-secondary)]">
+          <li><strong class="text-[var(--text-primary)]">iOS:</strong> iPhone & iPad · iOS 15 or later · Bundle ID <code class="inline-code">in.karpanai.app</code></li>
+          <li><strong class="text-[var(--text-primary)]">Android:</strong> Phone & tablet · Android 8+ · Package <code class="inline-code">in.karpanai.karpanai_app</code></li>
+        </ul>
+        <p class="mt-6 text-sm text-[var(--text-muted)]">
+          Purchases are processed by Apple or Google. Prices are shown in your local currency inside the app.
+        </p>
+      </div>
+      <div data-reveal>
+        <SectionLabel>FAQ</SectionLabel>
+        <h2 class="display-lg mt-3 mb-6 text-[var(--text-primary)]">Common questions</h2>
+        <FAQAccordion client:visible items={faq} />
+      </div>
+    </div>
+  </section>
+
+  <section class="section-y">
+    <div class="page-container text-center" data-reveal>
+      <h2 class="display-lg text-[var(--text-primary)]">Coming soon to stores</h2>
+      <div class="mt-6 flex justify-center">
+        <StoreBadges />
+      </div>
+      <p class="mt-6 text-sm text-[var(--text-muted)]">
+        <a href="/privacy" class="underline hover:text-[var(--text-primary)]">Privacy</a>
+        ·
+        <a href="/terms" class="underline hover:text-[var(--text-primary)]">Terms</a>
+        ·
+        <a href="/refunds" class="underline hover:text-[var(--text-primary)]">Refunds</a>
+      </p>
+    </div>
+  </section>
+</MarketingLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'MobileApplication',
+  name: 'Karpanai',
+  operatingSystem: 'iOS, Android',
+  applicationCategory: 'EntertainmentApplication',
+  description: site.description,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+})} />

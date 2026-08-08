@@ -1,0 +1,28 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+---
+
+<MarketingLayout title="About" description="Karpanai brings Tamil literary classics to life as immersive audiobooks." showStickyCta={false}>
+  <section class="section-y">
+    <div class="page-container max-w-3xl">
+      <SectionLabel>About</SectionLabel>
+      <h1 class="display-xl mt-3 text-[var(--text-primary)]">Preserving Tamil literature through audio</h1>
+      <div class="mt-6 space-y-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        <p>
+          Karpanai is a passion project to present Tamil literary classics in a modern listening format — with careful narration, rich chapter art, and a player designed for long-form audiobooks.
+        </p>
+        <p>
+          Our first title is Kamba Ramayanam, the beloved Tamil epic. We plan to add more books over time, and to make ebooks and audiobooks available on other platforms as well.
+        </p>
+        <p>
+          The name <em>Karpanai</em> evokes imagination and immersion — the experience of seeing the story unfold in your mind as you listen.
+        </p>
+      </div>
+      <div class="mt-10">
+        <StoreBadges />
+      </div>
+    </div>
+  </section>
+</MarketingLayout>

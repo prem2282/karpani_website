@@ -1,0 +1,59 @@
+{
+  "name": "Karpanai",
+  "tagline": "Tamil audiobooks, beautifully told.",
+  "description": "Karpanai brings Tamil literary classics to life with immersive audiobooks. Start with Kamba Ramayanam on iOS and Android.",
+  "supportEmail": "support@karpanai.in",
+  "launch": {
+    "showBanner": true,
+    "message": "iOS and Android apps are in closed beta — public store release coming soon.",
+    "detail": "This website is live for policies and support while we finish launch."
+  },
+  "urls": {
+    "appStore": "",
+    "playStore": "",
+    "beta": true
+  },
+  "nav": [
+    { "label": "Apps", "href": "/apps" },
+    { "label": "Books", "href": "/books" },
+    { "label": "About", "href": "/about" }
+  ],
+  "footer": [
+    { "label": "Privacy", "href": "/privacy" },
+    { "label": "Terms", "href": "/terms" },
+    { "label": "Refunds", "href": "/refunds" },
+    { "label": "Support", "href": "/support" }
+  ],
+  "features": [
+    {
+      "title": "Rich narration",
+      "description": "Classical Tamil literature brought to life with careful, expressive narration.",
+      "icon": "headphones"
+    },
+    {
+      "title": "Chapter art",
+      "description": "Illustrated backgrounds that change as you listen — portrait scroll and landscape timeline.",
+      "icon": "image"
+    },
+    {
+      "title": "Resume anywhere",
+      "description": "Pick up where you left off. Progress syncs across devices when you sign in.",
+      "icon": "refresh"
+    },
+    {
+      "title": "Buy your way",
+      "description": "Purchase individual kandams or the full Kamba Ramayanam in the app.",
+      "icon": "book"
+    }
+  ],
+  "kandams": [
+    "Bala Kandam",
+    "Ayodhya Kandam",
+    "Aranya Kandam",
+    "Kishkindha Kandam",
+    "Sundara Kandam",
+    "Yuddha Kandam 1",
+    "Yuddha Kandam 2",
+    "Yuddha Kandam 3"
+  ]
+}

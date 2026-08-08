@@ -1,0 +1,33 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SkipLink from '../components/SkipLink.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import ComingSoonBanner from '../components/ComingSoonBanner.astro';
+import StickyMobileCta from '../components/StickyMobileCta.astro';
+import SmoothScrollProvider from '../components/islands/SmoothScrollProvider';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  showStickyCta?: boolean;
+}
+
+const { title, description, ogImage, showStickyCta = true } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} ogImage={ogImage} theme="marketing">
+  <Fragment slot="head">
+    <meta name="apple-itunes-app" content="app-id=" />
+  </Fragment>
+  <SkipLink />
+  <ComingSoonBanner />
+  <SiteHeader />
+  <main id="main-content">
+    <slot />
+  </main>
+  <SiteFooter />
+  {showStickyCta && <StickyMobileCta />}
+  <SmoothScrollProvider client:idle />
+</BaseLayout>

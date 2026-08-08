@@ -1,0 +1,71 @@
+---
+import LegalLayout from '../layouts/LegalLayout.astro';
+import site from '../data/site.json';
+---
+
+<LegalLayout title="Terms of Service" updated="August 2, 2026">
+  <p>
+    These Terms of Service ("Terms") govern your use of the Karpanai mobile application and the website at <a href="https://karpanai.in">karpanai.in</a>. By using Karpanai, you agree to these Terms.
+  </p>
+
+  <h2>Service description</h2>
+  <p>
+    Karpanai provides digital audiobook content for personal listening through our mobile apps on iOS and Android. Content is licensed for streaming within the app, not sold as downloadable files through this website.
+  </p>
+
+  <h2>Accounts</h2>
+  <p>
+    You may browse free content without an account. To purchase content and sync your library, you must sign in with Google or Apple. You are responsible for maintaining the security of your device and identity provider account.
+  </p>
+
+  <h2>Purchases and refunds</h2>
+  <p>
+    All purchases are processed by the Apple App Store or Google Play. Prices are displayed in the app in your local currency. Refund requests must be directed to Apple or Google according to their respective policies. Karpanai does not process payments or refunds directly. See our <a href="/refunds">Refund & Cancellation Policy</a> for details.
+  </p>
+
+  <h2>License</h2>
+  <p>
+    When you purchase content, you receive a personal, non-exclusive, non-transferable license to stream that content within the Karpanai app. You may not copy, redistribute, broadcast, or resell the audio or artwork.
+  </p>
+
+  <h2>Intellectual property</h2>
+  <p>
+    All audiobook recordings, narration, artwork, and app software are protected by copyright and other intellectual property laws. Kamba Ramayanam and related literary works are part of Tamil cultural heritage; our recordings and illustrations are original productions for the Karpanai app.
+  </p>
+
+  <h2>Acceptable use</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>Attempt to circumvent purchase or access controls</li>
+    <li>Scrape, reverse engineer, or extract content from the service</li>
+    <li>Use the service for any unlawful purpose</li>
+  </ul>
+
+  <h2>Disclaimer</h2>
+  <p>
+    Karpanai is provided "as is" without warranties of any kind, to the fullest extent permitted by law. We do not guarantee uninterrupted or error-free service.
+  </p>
+
+  <h2>Limitation of liability</h2>
+  <p>
+    To the extent permitted by applicable law, Karpanai shall not be liable for indirect, incidental, or consequential damages arising from your use of the service.
+  </p>
+
+  <h2>Termination</h2>
+  <p>
+    We may suspend or terminate access if you violate these Terms. You may stop using the service at any time and request account deletion as described in our <a href="/privacy">Privacy Policy</a>.
+  </p>
+
+  <h2>Governing law</h2>
+  <p>
+    These Terms are governed by the laws of India. Any disputes shall be subject to the courts of competent jurisdiction in India.
+  </p>
+
+  <h2>Changes</h2>
+  <p>We may update these Terms. Continued use after changes constitutes acceptance of the updated Terms.</p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions: <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>
+  </p>
+</LegalLayout>

@@ -1,0 +1,29 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+const { title, description, icon } = Astro.props;
+
+const icons: Record<string, string> = {
+  headphones:
+    'M9 18V5l12-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zm12-1a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+  image: 'M4 16l4.586-4.586a2 2 0 0 1 2.828 0L16 16m-2-2l1.586-1.586a2 2 0 0 1 2.828 0L20 14',
+  refresh: 'M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9',
+  book: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+};
+
+const path = icons[icon] ?? icons.book;
+---
+
+<div class="glass-panel rounded-xl p-5 sm:p-6">
+  <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-karpanai-primary/20 text-karpanai-accent">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d={path}></path>
+    </svg>
+  </div>
+  <h3 class="mb-2 font-semibold text-[var(--text-primary)]">{title}</h3>
+  <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{description}</p>
+</div>

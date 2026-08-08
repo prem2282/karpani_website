@@ -1,0 +1,58 @@
+---
+import site from '../data/site.json';
+import MobileNav from './islands/MobileNav';
+
+interface Props {
+  variant?: 'marketing' | 'legal';
+}
+
+const { variant = 'marketing' } = Astro.props;
+const isLegal = variant === 'legal';
+---
+
+<header
+  id="site-header"
+  class:list={[
+    'sticky top-0 z-50 w-full transition-colors duration-300',
+    isLegal ? 'border-b border-[var(--border-subtle)] bg-[var(--bg-base)]' : 'bg-transparent',
+  ]}
+  data-header
+>
+  <div class="page-container flex h-14 items-center justify-between gap-4 sm:h-16">
+    <a href="/" class="flex items-center gap-2 font-[family-name:var(--font-display)] text-lg font-semibold tracking-tight text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]">
+      <img src="/favicon.svg" alt="" width="28" height="28" class="rounded-md" />
+      {site.name}
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main">
+      {site.nav.map((item) => (
+        <a
+          href={item.href}
+          class="text-sm font-medium text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]"
+        >
+          {item.label}
+        </a>
+      ))}
+      <a href="/apps" class="btn-primary text-sm">Get the app</a>
+    </nav>
+
+    <div class="lg:hidden">
+      <MobileNav client:idle items={site.nav} />
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('[data-header]');
+  if (header && !header.classList.contains('border-b')) {
+    const onScroll = () => {
+      if (window.scrollY > 48) {
+        header.classList.add('header-glass');
+      } else {
+        header.classList.remove('header-glass');
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

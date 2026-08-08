@@ -1,0 +1,122 @@
+---
+import MarketingLayout from '../layouts/MarketingLayout.astro';
+import StoreBadges from '../components/StoreBadges.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import BookCard from '../components/BookCard.astro';
+import ScreenshotCarousel from '../components/islands/ScreenshotCarousel';
+import site from '../data/site.json';
+---
+
+<MarketingLayout title={site.name} description={site.description}>
+  <!-- Hero: mobile-first — text & CTAs before mockup -->
+  <section class="hero-gradient starfield relative overflow-hidden">
+    <div class="page-container relative z-10 flex min-h-[min(100dvh,56rem)] flex-col justify-center gap-10 py-16 pb-28 md:py-20 lg:flex-row lg:items-center lg:gap-12">
+      <div class="flex-1 text-center lg:text-left">
+        <p class="section-label animate-fade-up mb-4">Tamil literary audiobooks</p>
+        <h1 class="display-xl animate-fade-up delay-1 text-[var(--text-primary)]">
+          {site.tagline}
+        </h1>
+        <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-karpanai-parchment sm:text-lg lg:mx-0">
+          Experience Kamba Ramayanam with rich narration and illustrated chapter art — launching soon on iPhone and Android.
+        </p>
+        <div class="animate-fade-up delay-3 mt-8 flex justify-center lg:justify-start">
+          <StoreBadges />
+        </div>
+      </div>
+
+      <div class="animate-fade-up delay-2 flex flex-1 justify-center lg:justify-end">
+        <div class="relative w-full max-w-[17rem] sm:max-w-xs md:max-w-sm">
+          <div class="absolute -inset-4 rounded-[2rem] bg-karpanai-primary/20 blur-2xl" aria-hidden="true"></div>
+          <div class="relative overflow-hidden rounded-[1.75rem] border border-karpanai-accent/25 shadow-elevation-3 animate-float">
+            <img
+              src="/brand/screenshot-player.jpg"
+              alt="Karpanai app player showing Kamba Ramayanam chapter art"
+              width={390}
+              height={844}
+              class="w-full object-cover"
+              loading="eager"
+              fetchpriority="high"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What is Karpanai -->
+  <section class="section-y bg-[var(--bg-muted)]" data-reveal>
+    <div class="page-container max-w-3xl text-center">
+      <SectionLabel>What is Karpanai?</SectionLabel>
+      <h2 class="display-lg mt-3 text-[var(--text-primary)]">A home for Tamil audiobooks</h2>
+      <p class="mt-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+        Karpanai is a mobile app for Tamil literary classics. Browse free chapters as a guest, sign in to sync your library, and purchase kandams or full books through the App Store or Google Play.
+      </p>
+    </div>
+  </section>
+
+  <!-- Featured title -->
+  <section class="section-y" data-reveal>
+    <div class="page-container">
+      <SectionLabel>Featured title</SectionLabel>
+      <h2 class="display-lg mt-3 mb-8 text-[var(--text-primary)]">Kamba Ramayanam</h2>
+      <div class="mx-auto max-w-md lg:max-w-lg">
+        <BookCard
+          title="Kamba Ramayanam"
+          description="The timeless Tamil epic, narrated with care across eight kandams — from Bala Kandam to Yuddha Kandam."
+          href="/books/kamba-ramayanam"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="section-y bg-[var(--bg-muted)]">
+    <div class="page-container">
+      <div class="mb-10 text-center" data-reveal>
+        <SectionLabel>Why listeners love it</SectionLabel>
+        <h2 class="display-lg mt-3 text-[var(--text-primary)]">Built for deep listening</h2>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:gap-6">
+        {site.features.map((feature) => (
+          <div data-reveal>
+            <FeatureCard {...feature} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="section-y">
+    <div class="page-container">
+      <div class="mb-8 text-center" data-reveal>
+        <SectionLabel>Inside the app</SectionLabel>
+        <h2 class="display-lg mt-3 text-[var(--text-primary)]">See it in action</h2>
+      </div>
+      <div data-reveal>
+        <ScreenshotCarousel
+          client:visible
+          slides={[
+            { src: '/brand/screenshot-player.jpg', alt: 'Landscape player with chapter art' },
+            { src: '/brand/book-kamba.png', alt: 'Kamba Ramayanam cover art' },
+            { src: '/brand/hero-kamba.jpg', alt: 'Kamba Ramayanam promotional art' },
+          ]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Download CTA -->
+  <section class="section-y hero-gradient">
+    <div class="page-container text-center" data-reveal>
+      <h2 class="display-lg text-[var(--text-primary)]">Launching soon</h2>
+      <p class="mx-auto mt-3 max-w-lg text-[var(--text-secondary)]">
+        Karpanai is in closed beta. Explore free chapters when we go live on the App Store and Google Play — or email us for early access.
+      </p>
+      <div class="mt-8 flex justify-center">
+        <StoreBadges />
+      </div>
+    </div>
+  </section>
+</MarketingLayout>
