@@ -29,6 +29,7 @@ npm run preview  # preview production build
 | `/books` | Catalog hub |
 | `/books/kamba-ramayanam` | Title landing |
 | `/privacy` | Privacy policy (store requirement) |
+| `/account-deletion` | Account & data deletion (Play / App Store) |
 | `/terms` | Terms of service |
 | `/refunds` | Refund & cancellation policy |
 | `/support` | Help & contact |
